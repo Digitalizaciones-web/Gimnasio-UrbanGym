@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Urban Gym Avilés · Musculación, Clases Dirigidas y Artes Marciales</title>
+  <meta name="description" content="Urban Gym en C/ Demetria Suárez 12, Avilés. Gimnasio de barrio con maquinaria profesional OSS Fitness y Etenon, asesoramiento técnico personalizado, clases dirigidas y artes marciales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="#inicio" aria-label="Urban Gym Avilés - Inicio">
+      <img src="img/logo.jpg" alt="Logo Urban Gym Avilés">
+      <span class="brand-fallback">URBAN <b>GYM</b></span>
+    </a>
+
+    <nav id="nav-menu" class="nav-links" aria-label="Navegación principal">
+      <a href="#quienes-somos">Quiénes somos</a>
+      <a href="#instalaciones">Instalaciones</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#club">El Club</a>
+      <a href="#tarifas">Tarifas</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Horario y Contacto</a>
+    </nav>
+
+    <div class="header-tools">
+      <button id="theme-toggle" class="tool-btn" type="button" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">◐</button>
+      <button id="menu-toggle" class="tool-btn burger-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- 1. INICIO CON img/inicio.gif DE FONDO + CAPA DE COLOR TRANSPARENTE -->
+  <section class="hero" aria-label="Presentación Urban Gym Avilés">
+    <div class="hero-bg-gif" aria-hidden="true"></div>
+    <div class="hero-color-tint" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-main">
+        <div class="tag-pill">C/ DEMETRIA SUÁREZ, 12 · CENTRO DE AVILÉS</div>
+        <h1>Entrena fuerte.<br>Entrena <span>a tu ritmo.</span></h1>
+        <p class="hero-lead">
+          Tu gimnasio de barrio en Avilés sin masificaciones. Equipamiento profesional <strong>OSS Fitness y Etenon</strong>, asesoramiento técnico personalizado incluido y un ambiente cercano donde progresar de verdad.
+        </p>
+
+        <div class="hero-trust">
+          <div class="trust-item">
+            <strong>Trato directo</strong>
+            <span>Atención en taquilla y llamada</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <strong>Tablas incluidas</strong>
+            <span>Seguimiento cercano en sala</span>
+          </div>
+          <div class="trust-sep"></div>
+          <div class="trust-item">
+            <strong>Sin masificaciones</strong>
+            <span>Entrena cómodo cada día</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-side-card" aria-label="Resumen rápido del gimnasio">
+        <span class="side-kicker">CENTRO DE BARRIO · AVILÉS</span>
+        <h2>Urban Gym</h2>
+        <ul class="hero-highlights">
+          <li><strong>Maquinaria:</strong> OSS Fitness y Etenon, V-Squat, Hack Péndulo, Glute Drive y peso libre.</li>
+          <li><strong>Monitores:</strong> Pedro y Miguel con tablas personalizadas y corrección técnica en sala.</li>
+          <li><strong>Disciplinas:</strong> Spinning + core, Pilates + core, GAP, Step, Zumba, Boxeo fitness, Karate, BJJ y Krav Maga infantil.</li>
+          <li><strong>Horario:</strong> L–V 09:00–22:30 · Sáb 10:00–14:00 · Dom Cerrado.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>OSS FITNESS &amp; ETENON</span>
+        <span>•</span>
+        <span>V-SQUAT &amp; HACK PÉNDULO</span>
+        <span>•</span>
+        <span>GLUTE DRIVE</span>
+        <span>•</span>
+        <span>SPINNING + CORE</span>
+        <span>•</span>
+        <span>BOXEO FITNESS</span>
+        <span>•</span>
+        <span>BRAZILIAN JIU JITSU</span>
+        <span>•</span>
+        <span>KARATE INFANTIL Y ADULTOS</span>
+        <span>•</span>
+        <span>PILATES · GAP · ZUMBA</span>
+        <span>•</span>
+        <span>OSS FITNESS &amp; ETENON</span>
+        <span>•</span>
+        <span>V-SQUAT &amp; HACK PÉNDULO</span>
+        <span>•</span>
+        <span>GLUTE DRIVE</span>
+        <span>•</span>
+        <span>SPINNING + CORE</span>
+        <span>•</span>
+        <span>BOXEO FITNESS</span>
+        <span>•</span>
+        <span>BRAZILIAN JIU JITSU</span>
+        <span>•</span>
+        <span>KARATE INFANTIL Y ADULTOS</span>
+        <span>•</span>
+        <span>PILATES · GAP · ZUMBA</span>
+        <span>•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUIÉNES SOMOS -->
+  <section id="quienes-somos" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">01 · QUIÉNES SOMOS</span>
+          <h2>Un gimnasio de barrio con alma en Avilés</h2>
+        </div>
+        <p class="sec-desc">
+          En <strong>C/ Demetria Suárez, 12</strong> apostamos por un espacio cercano, sin masificaciones y con asesoramiento técnico real para cada persona.
+        </p>
+      </div>
+
+      <div class="about-split">
+        <div class="about-copy-box">
+          <h3>Cercanía, técnica y buen ambiente cada día</h3>
+          <p>
+            <strong>URBAN GYM</strong> es un centro deportivo de barrio en el centro de Avilés pensado tanto para quienes pisan un gimnasio por primera vez como para quienes buscan maquinaria específica y un entorno tranquilo donde entrenar concentrados.
+          </p>
+          <p>
+            Contamos con <strong>Pedro y Miguel</strong> en sala para preparar tablas adaptadas a cada objetivo y corregir la ejecución con trato humano, sin sentirte un número más.
+          </p>
+        </div>
+
+        <div class="about-facts">
+          <div class="fact-tile">
+            <strong>Centro de Avilés</strong>
+            <span>C/ Demetria Suárez, 12 · Entrada accesible para sillas de ruedas.</span>
+          </div>
+          <div class="fact-tile">
+            <strong>Sin masificaciones</strong>
+            <span>Entrena a gusto en sala, cardio, clases dirigidas o artes marciales.</span>
+          </div>
+          <div class="fact-tile">
+            <strong>Vestuarios y servicios</strong>
+            <span>Vestuarios y aseos listos para tu día a día deportivo.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INSTALACIONES Y EQUIPAMIENTO -->
+  <section id="instalaciones" class="sec sec-surface">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">02 · EQUIPAMIENTO PROFESIONAL</span>
+          <h2>Instalaciones y zonas</h2>
+        </div>
+        <p class="sec-desc">
+          Selecciona cada zona para revisar las máquinas y el material disponible en Urban Gym.
+        </p>
+      </div>
+
+      <div class="zone-tabs" role="tablist" aria-label="Zonas del gimnasio">
+        <button class="zone-tab active" type="button" data-zone="fuerza">Musculación y Palanca</button>
+        <button class="zone-tab" type="button" data-zone="pierna">Pierna, Glúteo y Peso Libre</button>
+        <button class="zone-tab" type="button" data-zone="cardio">Cardio y Movilidad</button>
+        <button class="zone-tab" type="button" data-zone="tatami">Sala Colectiva y Tatami</button>
+      </div>
+
+      <div id="zone-viewer" class="zone-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 4. ACTIVIDADES, CLASES DIRIGIDAS Y ARTES MARCIALES -->
+  <section id="actividades" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">03 · ENTRENAMIENTO EN GRUPO Y CONTACTO</span>
+          <h2>Actividades y artes marciales</h2>
+        </div>
+        <p class="sec-desc">
+          Clases dirigidas y disciplinas de contacto con grupos adaptados en Urban Gym Avilés.
+        </p>
+      </div>
+
+      <div id="activities-list" class="activities-grid">
+        <article class="act-card">
+          <div class="act-top">
+            <span class="act-badge">Clase dirigida</span>
+            <span class="act-level">Todos los niveles</span>
+          </div>
+          <h3>Spinning + Core</h3>
+          <p>Sesiones intensas de ciclo indoor combinadas con trabajo específico de zona media para disparar tu resistencia cardiovascular.</p>
+        </article>
+
+        <article class="act-card">
+          <div class="act-top">
+            <span class="act-badge">Clase dirigida</span>
+            <span class="act-level">Control y postura</span>
+          </div>
+          <h3>Pilates + Core</h3>
+          <p>Fortalecimiento profundo del abdomen, higiene postural, control respiratorio y mejora de la movilidad articular.</p>
+        </article>
+
+        <article class="act-card">
+          <div class="act-top">
+            <span class="act-badge">Clase dirigida</span>
+            <span class="act-level">Tonificación</span>
+          </div>
+          <h3>GAP</h3>
+          <p>Entrenamiento focalizado en glúteos, abdominales y piernas con ejercicios dinámicos para ganar firmeza y fuerza.</p>
+        </article>
+
+        <article class="act-card">
+          <div class="act-top">
+            <span class="act-badge">Clase dirigida</span>
+            <span class="act-level">Cardio y ritmo</span>
+          </div>
+          <h3>Step</h3>
+          <p>Coreografías dinámicas sobre plataforma para mejorar la coordinación, agilidad y resistencia aeróbica.</p>
+        </article>
+
+        <article class="act-card">
+          <div class="act-top">
+            <span class="act-badge">Clase dirigida</span>
+            <span class="act-level">Energía</span>
+          </div>
+          <h3>Zumba</h3>
+          <p>Quema calorías bailando en un ambiente divertido y lleno de energía sin importar tu experiencia previa.</p>
+        </article>
+
+        <article class="act-card act-combat">
+          <div class="act-top">
+            <span class="act-badge badge-combat">Contacto</span>
+            <span class="act-level">Acondicionamiento</span>
+          </div>
+          <h3>Boxeo Fitness</h3>
+          <p>Técnica de golpeo, desplazamientos, trabajo de saco y preparación física completa para liberar estrés y ganar reflejos.</p>
+        </article>
+
+        <article class="act-card act-combat">
+          <div class="act-top">
+            <span class="act-badge badge-combat">Arte marcial</span>
+            <span class="act-level">Infantil y Adultos</span>
+          </div>
+          <h3>Karate</h3>
+          <p>Grupos diferenciados para niños y adultos. Disciplina, coordinación, defensa personal y valores deportivos.</p>
+        </article>
+
+        <article class="act-card act-combat">
+          <div class="act-top">
+            <span class="act-badge badge-combat">Grappling</span>
+            <span class="act-level">Técnica y control</span>
+          </div>
+          <h3>Brazilian Jiu Jitsu</h3>
+          <p>Arte marcial basado en el control, palancas y técnica en el suelo. Ideal para desarrollar estrategia, fuerza funcional y confianza.</p>
+        </article>
+
+        <article class="act-card act-combat">
+          <div class="act-top">
+            <span class="act-badge badge-combat">Infantil</span>
+            <span class="act-level">Seguridad y reflejos</span>
+          </div>
+          <h3>Krav Maga Infantil</h3>
+          <p>Clases adaptadas a los más jóvenes enfocadas en la autoprotección, la psicomotricidad, el respeto y la seguridad personal.</p>
+        </article>
+      </div>
+
+      <div class="schedule-banner">
+        <div class="schedule-copy">
+          <span class="kicker">HORARIOS DE CLASES Y ARTES MARCIALES</span>
+          <h3>Consulta los turnos de cada actividad</h3>
+          <p>Aquí puedes colocar la imagen actualizada con el cuadrante semanal de clases dirigidas y artes marciales, o preguntarnos directamente en taquilla o por teléfono.</p>
+          <a class="btn btn-accent" href="#contacto">Consultar horarios y contacto</a>
+        </div>
+        <figure class="media-slot schedule-img" data-placeholder="HUECO PARA IMAGEN DEL HORARIO SEMANAL DE CLASES (pon aquí tu archivo cuando lo tengas)">
+          <img src="" alt="Horario semanal de clases dirigidas y artes marciales en Urban Gym Avilés">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EL CLUB Y ASESORAMIENTO -->
+  <section id="club" class="sec sec-surface">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">04 · FILOSOFÍA URBAN GYM</span>
+          <h2>Cómo trabajamos en sala</h2>
+        </div>
+        <p class="sec-desc">
+          Un centro deportivo de barrio en Avilés pensado para entrenar con seguridad, constancia y buen ambiente.
+        </p>
+      </div>
+
+      <div class="club-layout">
+        <div class="club-cards">
+          <article class="feature-box">
+            <span class="box-num">01</span>
+            <h3>Asesoramiento real en sala</h3>
+            <p>Nuestros monitores (<strong>Pedro y Miguel</strong>) elaboran tu tabla de entrenamiento personalizada y supervisan tu técnica de forma cercana, tanto si empiezas de cero como si buscas mejorar marcas.</p>
+          </article>
+
+          <article class="feature-box">
+            <span class="box-num">02</span>
+            <h3>Ambiente tranquilo, cero masificaciones</h3>
+            <p>Entrena sin eternas esperas para coger un banco o una polea. Un entorno sano, respetuoso y motivador donde todo el mundo se siente bienvenido desde el primer día.</p>
+          </article>
+
+          <article class="feature-box">
+            <span class="box-num">03</span>
+            <h3>Accesibilidad y comodidad</h3>
+            <p>Instalaciones en <strong>C/ Demetria Suárez, 12</strong> con entrada accesible para sillas de ruedas, vestuarios completos y aseos cuidados al detalle.</p>
+          </article>
+        </div>
+
+        <div class="club-media-col">
+          <figure class="media-slot club-gif" data-placeholder="HUECO PARA GIF O FOTO DEL EQUIPO / SALA EN ACCIÓN (pon aquí tu archivo cuando lo tengas)">
+            <img src="" alt="Entrenamiento y asesoramiento técnico en Urban Gym Avilés">
+          </figure>
+          <div class="club-callout">
+            <strong>¿Primera vez en el gimnasio?</strong>
+            <p>Te acompañamos desde el primer día con rutinas adaptadas y corrección de técnica para que entrenes con confianza.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TARIFAS Y MODALIDADES -->
+  <section id="tarifas" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">05 · MODALIDADES DE ACCESO</span>
+          <h2>Tarifas y modalidades</h2>
+        </div>
+      </div>
+
+      <div class="rates-wrapper">
+        <div class="rates-hub">
+          <div class="rates-hub-text">
+            <span class="hub-badge">ATENCIÓN DIRECTA EN TAQUILLA Y TELÉFONO</span>
+            <h3>Consulta precios actualizados en taquilla o llamando</h3>
+            <p>
+              Las tarifas, bonos y descuentos se informan directamente <strong>en taquilla</strong> (C/ Demetria Suárez, 12) o <strong>llamando</strong> para adaptarnos a lo que buscas: solo sala, clases dirigidas o artes marciales.
+            </p>
+          </div>
+          <div class="rates-hub-actions">
+            <a class="btn btn-accent" href="tel:+34984393317">Llamar · 984 39 33 17</a>
+            <a class="btn btn-outline" href="https://wa.me/34687116849" target="_blank" rel="noopener">WhatsApp · 687 116 849</a>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-tag">ENTRENAMIENTO SUELTO</span>
+            <h3>Pase de 1 Día</h3>
+            <div class="price-badge-line">Entrada puntual</div>
+            <p class="price-note">Pensado si visitas Avilés o quieres probar la sala y el ambiente del gimnasio en un día suelto.</p>
+            <ul class="price-list">
+              <li>Acceso a zona de musculación y cardio</li>
+              <li>Uso de vestuarios y aseos</li>
+              <li>Consulta disponibilidad en taquilla o llamando</li>
+            </ul>
+          </article>
+
+          <article class="price-card price-featured">
+            <span class="price-tag tag-orange">ACCESO CONTINUADO</span>
+            <h3>Cuota Mensual</h3>
+            <div class="price-badge-line featured-line">Sala · Clases · Artes Marciales</div>
+            <p class="price-note">Elige la modalidad que mejor encaje contigo y entrena con asesoramiento técnico incluido.</p>
+            <ul class="price-list">
+              <li>Tabla personalizada y supervisión en sala</li>
+              <li>Opciones de sala, clases dirigidas o contacto</li>
+              <li>Tarifa vigente en taquilla o por teléfono</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <span class="price-tag">GRUPOS Y VARIANTES</span>
+            <h3>Bonos y Familias</h3>
+            <div class="price-badge-line">Opciones a medida</div>
+            <p class="price-note">Infórmate en taquilla o por teléfono sobre opciones familiares, bonos o grupos infantiles de Karate y Krav Maga.</p>
+            <ul class="price-list">
+              <li>Grupos infantiles y adultos</li>
+              <li>Atención cercana sin esperas</li>
+              <li>Consulta directa en taquilla o llamando</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GALERÍA VISUAL DE INSTALACIONES -->
+  <section id="galeria" class="sec sec-surface">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">06 · CONOCE EL CENTRO POR DENTRO</span>
+          <h2>Galería de Urban Gym</h2>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="media-slot g-item g-big" data-placeholder="HUECO GALERÍA 1 (foto o GIF principal de sala)">
+          <img src="" alt="Vista general de la sala de musculación de Urban Gym Avilés" loading="lazy">
+          <figcaption>Sala principal · OSS Fitness &amp; Etenon</figcaption>
+        </figure>
+
+        <figure class="media-slot g-item" data-placeholder="HUECO GALERÍA 2 (V-Squat, Hack Péndulo y Glute Drive)">
+          <img src="" alt="Zona de pierna con V-Squat, Hack Péndulo y Glute Drive" loading="lazy">
+          <figcaption>Zona de pierna y Glute Drive</figcaption>
+        </figure>
+
+        <figure class="media-slot g-item" data-placeholder="HUECO GALERÍA 3 (bancos, mancuernas y barra T)">
+          <img src="" alt="Zona de peso libre, mancuernas y remo en barra T" loading="lazy">
+          <figcaption>Peso libre y palanca</figcaption>
+        </figure>
+
+        <figure class="media-slot g-item" data-placeholder="HUECO GALERÍA 4 (cintas, bicis, elípticas y estiramientos)">
+          <img src="" alt="Zona de cardio y estiramientos de Urban Gym Avilés" loading="lazy">
+          <figcaption>Zona cardiovascular</figcaption>
+        </figure>
+
+        <figure class="media-slot g-item" data-placeholder="HUECO GALERÍA 5 (clases dirigidas y artes marciales)">
+          <img src="" alt="Sala de clases dirigidas y artes marciales en Urban Gym" loading="lazy">
+          <figcaption>Clases dirigidas y artes marciales</figcaption>
+        </figure>
+      </div>
+
+      <details class="more-media">
+        <summary class="btn btn-outline">Ver más huecos de fotos y GIFs (+4)</summary>
+        <div class="gallery-extra">
+          <figure class="media-slot g-item" data-placeholder="HUECO EXTRA 1 (poleas altas/invertidas)">
+            <img src="" alt="Poleas altas e invertidas en Urban Gym" loading="lazy">
+            <figcaption>Poleas</figcaption>
+          </figure>
+          <figure class="media-slot g-item" data-placeholder="HUECO EXTRA 2 (press banca e inclinado)">
+            <img src="" alt="Bancos de press plano e inclinado" loading="lazy">
+            <figcaption>Zona de press</figcaption>
+          </figure>
+          <figure class="media-slot g-item" data-placeholder="HUECO EXTRA 3 (boxeo, karate, BJJ o krav maga)">
+            <img src="" alt="Material de boxeo fitness, karate y BJJ" loading="lazy">
+            <figcaption>Boxeo y BJJ</figcaption>
+          </figure>
+          <figure class="media-slot g-item" data-placeholder="HUECO EXTRA 4 (vestuarios y accesibilidad)">
+            <img src="" alt="Vestuarios y acceso de Urban Gym Avilés" loading="lazy">
+            <figcaption>Vestuarios y acceso</figcaption>
+          </figure>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 8. HORARIO, CONTACTO, REDES Y FACHADA (img/fuera.png) -->
+  <section id="contacto" class="sec">
+    <div class="wrap contact-grid">
+      <div class="contact-card">
+        <span class="kicker">07 · VEN A CONOCERNOS</span>
+        <h2>Horario y ubicación</h2>
+
+        <table class="hours-table" aria-label="Horario de apertura">
+          <tbody>
+            <tr>
+              <td>Lunes a viernes</td>
+              <td>09:00 – 22:30</td>
+            </tr>
+            <tr>
+              <td>Sábados</td>
+              <td>10:00 – 14:00</td>
+            </tr>
+            <tr class="closed-row">
+              <td>Domingos</td>
+              <td>Cerrado</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="contact-list">
+          <div class="c-item">
+            <small>Dirección (Centro de Avilés · Entrada accesible)</small>
+            <a href="https://maps.google.com/?q=Calle+Demetria+Su%C3%A1rez,+12,+33401+Avil%C3%A9s,+Asturias" target="_blank" rel="noopener">
+              C/ Demetria Suárez, 12, 33401 Avilés, Asturias
+            </a>
+          </div>
+
+          <div class="c-row-2">
+            <div class="c-item">
+              <small>Teléfono</small>
+              <a href="tel:+34984393317">984 39 33 17</a>
+            </div>
+            <div class="c-item">
+              <small>WhatsApp</small>
+              <a href="https://wa.me/34687116849" target="_blank" rel="noopener">687 116 849</a>
+            </div>
+          </div>
+
+          <div class="c-item">
+            <small>Correo electrónico</small>
+            <a href="mailto:urbangymscaviles@gmail.com">urbangymscaviles@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="social-bar">
+          <a class="btn btn-accent" href="https://www.instagram.com/urbangymaviles/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-outline" href="https://www.facebook.com/p/Urban-Gym-100063670837425/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+
+      <div class="facade-col">
+        <figure class="media-slot facade-box has-image" data-placeholder="FACHADA EXTERIOR (img/fuera.png)">
+          <img src="img/fuera.png" alt="Fachada exterior de Urban Gym en Calle Demetria Suárez 12, Avilés" loading="lazy">
+          <figcaption>C/ Demetria Suárez, 12 · Avilés</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 Urban Gym Avilés · C/ Demetria Suárez, 12, 33401 Avilés, Asturias · Web: digitalizacioneswebPD</span>
+    <div class="legal-links">
+      <button type="button" class="legal-chip" onclick="window.abrirLegalModal('aviso')">Aviso legal</button>
+      <button type="button" class="legal-chip" onclick="window.abrirLegalModal('privacidad')">Política de privacidad y cookies</button>
+    </div>
+  </div>
+</footer>
+
+<div id="cookie-banner" class="cookie-bar" role="region" aria-label="Aviso de cookies" hidden>
+  <div class="wrap cookie-flex">
+    <p>
+      Este sitio web utiliza almacenamiento local básico y cookies técnicas necesarias para recordar tus preferencias de navegación (como el tema claro u oscuro) y el funcionamiento de la página. Consulta nuestro
+      <button type="button" class="text-link" onclick="window.abrirLegalModal('aviso')">aviso legal</button> y la
+      <button type="button" class="text-link" onclick="window.abrirLegalModal('privacidad')">política de privacidad</button>.
+    </p>
+    <div class="cookie-actions">
+      <button id="cookie-accept" type="button" class="btn btn-accent btn-sm">Aceptar cookies</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AVISO LEGAL Y PRIVACIDAD -->
+<div id="legal-backdrop" class="legal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <h2 id="legal-title">AVISO LEGAL Y PRIVACIDAD</h2>
+      <button id="legal-close" type="button" class="modal-close" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-tabs" role="tablist">
+      <button type="button" class="m-tab active" data-tab="aviso">AVISO LEGAL</button>
+      <button type="button" class="m-tab" data-tab="privacidad">POLÍTICA DE PRIVACIDAD</button>
+    </div>
+    <div id="panel-aviso" class="m-panel active">
+      <p><strong>Titular del desarrollo y gestión web:</strong> digitalizacioneswebPD.</p>
+      <p><strong>Finalidad del sitio:</strong> Sitio web informativo sobre las instalaciones, horarios, actividades y ubicación de <strong>Urban Gym</strong> en C/ Demetria Suárez 12, 33401, Avilés (Asturias).</p>
+      <p><strong>Propiedad intelectual:</strong> El diseño, estructura y código pertenecen a <strong>digitalizacioneswebPD</strong>. El nombre comercial, logotipo, fotografías y datos del centro corresponden a <strong>Urban Gym Avilés</strong> o a sus respectivos titulares. Queda prohibida su reproducción no autorizada.</p>
+      <p class="micro-legal">Responsable web: digitalizacioneswebPD · Contacto: <a href="mailto:digitalizacioneswebpd@gmail.com">digitalizacioneswebpd@gmail.com</a></p>
+    </div>
+    <div id="panel-privacidad" class="m-panel">
+      <p><strong>Normativa aplicable:</strong> Conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre el tratamiento de datos en este sitio web.</p>
+      <p><strong>Datos y finalidad:</strong> Esta página no utiliza formularios de captura de datos ni crea perfiles comerciales. Si contactas por correo electrónico (<a href="mailto:urbangymscaviles@gmail.com">urbangymscaviles@gmail.com</a>), teléfono, WhatsApp o redes sociales, los datos se tratarán únicamente para atender tu consulta.</p>
+      <p><strong>Cookies y almacenamiento local:</strong> Se emplea almacenamiento local básico del navegador para recordar preferencias (como el tema claro/oscuro o la aceptación del aviso de cookies) y enlaces a servicios externos (Google Maps, WhatsApp, Instagram, Facebook).</p>
+      <p class="micro-legal">Derechos RGPD / LOPDGDD (acceso, rectificación, supresión, limitación u oposición): <a href="mailto:digitalizacioneswebpd@gmail.com">digitalizacioneswebpd@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<dialog id="lightbox" class="lightbox" aria-label="Visor de imágenes">
+  <button class="lb-ctrl lb-close" type="button" aria-label="Cerrar">×</button>
+  <button class="lb-ctrl lb-prev" type="button" aria-label="Anterior">‹</button>
+  <div class="lb-canvas">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <button class="lb-ctrl lb-next" type="button" aria-label="Siguiente">›</button>
+</dialog>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('urbangym-theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('urbangym-theme', next);
+  });
+
+  const menuBtn = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  function closeMenu() {
+    navMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = navMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', (e) => {
+    if (!navMenu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 920) closeMenu();
+  });
+
+  const zonesData = {
+    fuerza: {
+      badge: 'OSS FITNESS & ETENON',
+      title: 'Musculación y maquinaria de palanca',
+      desc: 'Equipamiento profesional de carga de discos y selectorizado para trabajar cada grupo muscular con recorrido natural y seguro.',
+      specs: [
+        'Press banca plano y press inclinado',
+        'Remo en punta en barra T',
+        'Poleas altas e invertidas regulables',
+        'Máquinas selectorizadas y de palanca OSS Fitness y Etenon'
+      ],
+      media: '',
+      placeholder: 'HUECO PARA GIF O FOTO DE MUSCULACIÓN (pon aquí tu archivo cuando lo tengas)',
+      alt: 'Maquinaria de musculación y palanca OSS Fitness y Etenon en Urban Gym'
+    },
+    pierna: {
+      badge: 'TREN INFERIOR Y PESO LIBRE',
+      title: 'V-Squat, Hack Péndulo, Glute Drive y mancuernas',
+      desc: 'Zona completa para entrenamiento de pierna, glúteo y peso libre con supervisión técnica en sala.',
+      specs: [
+        'V-Squat y Hack Péndulo',
+        'Glute Drive para trabajo de glúteo e hip thrust',
+        'Bancos regulables, mancuernas y barra T',
+        'Supervisión cercana por monitores'
+      ],
+      media: '',
+      placeholder: 'HUECO PARA GIF O FOTO DE PIERNA / GLUTE DRIVE (pon aquí tu archivo cuando lo tengas)',
+      alt: 'Zona de pierna con V-Squat, Hack Péndulo y Glute Drive'
+    },
+    cardio: {
+      badge: 'RESISTENCIA Y RECUPERACIÓN',
+      title: 'Zona de cardio y estiramientos',
+      desc: 'Espacio para entrenar fondo aeróbico, calentar y realizar movilidad o estiramientos.',
+      specs: [
+        'Cintas de correr',
+        'Bicicletas estáticas y elípticas',
+        'Espacio para movilidad y recuperación',
+        'Ambiente tranquilo sin aglomeraciones'
+      ],
+      media: '',
+      placeholder: 'HUECO PARA FOTO O GIF DE CARDIO / ESTIRAMIENTOS (pon aquí tu archivo cuando lo tengas)',
+      alt: 'Zona de cardio y estiramientos de Urban Gym Avilés'
+    },
+    tatami: {
+      badge: 'CLASES Y CONTACTO',
+      title: 'Sala colectiva y espacio de artes marciales',
+      desc: 'Espacio para clases dirigidas y entrenamientos técnicos de boxeo, karate, BJJ y krav maga.',
+      specs: [
+        'Spinning + Core, Pilates + Core, GAP, Step y Zumba',
+        'Boxeo fitness y artes marciales',
+        'Karate (infantil/adultos), BJJ y Krav Maga infantil',
+        'Vestuarios, aseos y acceso adaptado'
+      ],
+      media: '',
+      placeholder: 'HUECO PARA GIF O FOTO DE CLASES / ARTES MARCIALES (pon aquí tu archivo cuando lo tengas)',
+      alt: 'Sala de clases dirigidas y artes marciales en Urban Gym'
+    }
+  };
+
+  const zoneViewer = document.getElementById('zone-viewer');
+  const zoneTabs = Array.from(document.querySelectorAll('.zone-tab'));
+
+  function bindMediaSlots(scope = document) {
+    scope.querySelectorAll('figure.media-slot').forEach(slot => {
+      const img = slot.querySelector('img');
+      if (!img) return;
+      const srcAttr = (img.getAttribute('src') || '').trim();
+      if (!srcAttr) {
+        img.style.display = 'none';
+        slot.classList.remove('has-image');
+        slot.removeAttribute('data-lb-src');
+        return;
+      }
+      slot.classList.add('has-image');
+      img.style.display = 'block';
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        slot.classList.remove('has-image');
+      }, { once: true });
+      img.addEventListener('load', () => {
+        img.style.display = 'block';
+        slot.classList.add('has-image');
+      }, { once: true });
+    });
+  }
+
+  function renderZone(key) {
+    const z = zonesData[key] || zonesData.fuerza;
+    zoneTabs.forEach(t => t.classList.toggle('active', t.dataset.zone === key));
+    const lbAttr = z.media ? `data-lb-src="${z.media}"` : '';
+    zoneViewer.innerHTML = `
+      <div class="zone-box">
+        <div class="zone-info">
+          <span class="zone-badge">${z.badge}</span>
+          <h3>${z.title}</h3>
+          <p>${z.desc}</p>
+          <ul class="zone-specs">
+            ${z.specs.map(s => `<li>${s}</li>`).join('')}
+          </ul>
+        </div>
+        <figure class="media-slot zone-media" ${lbAttr} data-placeholder="${z.placeholder}">
+          <img src="${z.media}" alt="${z.alt}">
+        </figure>
+      </div>
+    `;
+    bindMediaSlots(zoneViewer);
+    refreshLightboxTiles();
+  }
+
+  zoneTabs.forEach(tab => tab.addEventListener('click', () => renderZone(tab.dataset.zone)));
+  renderZone('fuerza');
+
+  bindMediaSlots(document);
+
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  let lbTiles = [];
+  let lbIndex = 0;
+
+  function openLightbox(idx) {
+    if (!lbTiles.length) return;
+    lbIndex = (idx + lbTiles.length) % lbTiles.length;
+    const img = lbTiles[lbIndex].querySelector('img');
+    if (!img || img.style.display === 'none' || !img.getAttribute('src')) return;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    if (!lightbox.open) lightbox.showModal();
+  }
+
+  function refreshLightboxTiles() {
+    lbTiles = Array.from(document.querySelectorAll('figure.media-slot.has-image img'))
+      .map(i => i.closest('figure'))
+      .filter(Boolean);
+    lbTiles.forEach((tile, idx) => {
+      tile.dataset.lbIndex = String(idx);
+      tile.style.cursor = 'pointer';
+      tile.onclick = () => openLightbox(idx);
+    });
+  }
+
+  refreshLightboxTiles();
+
+  document.querySelector('.lb-close').addEventListener('click', () => lightbox.close());
+  document.querySelector('.lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
+  document.querySelector('.lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.open) return;
+    if (e.key === 'Escape') lightbox.close();
+    if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+    if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+  });
+
+  // Cookies + Ventana Legal garantizada en cualquier navegador
+  const cookieBar = document.getElementById('cookie-banner');
+  const cookieAccept = document.getElementById('cookie-accept');
+  const legalBackdrop = document.getElementById('legal-backdrop');
+  const legalClose = document.getElementById('legal-close');
+  const mTabs = Array.from(document.querySelectorAll('.m-tab'));
+  const panelAviso = document.getElementById('panel-aviso');
+  const panelPrivacidad = document.getElementById('panel-privacidad');
+
+  if (!localStorage.getItem('urbangym-cookies-ok')) cookieBar.hidden = false;
+  cookieAccept.addEventListener('click', () => {
+    localStorage.setItem('urbangym-cookies-ok', '1');
+    cookieBar.hidden = true;
+  });
+
+  function setLegalTab(name) {
+    const tabName = name === 'privacidad' ? 'privacidad' : 'aviso';
+    mTabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+    panelAviso.classList.toggle('active', tabName === 'aviso');
+    panelPrivacidad.classList.toggle('active', tabName === 'privacidad');
+  }
+
+  window.abrirLegalModal = function(tabName) {
+    setLegalTab(tabName || 'aviso');
+    legalBackdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function cerrarLegalModal() {
+    legalBackdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  mTabs.forEach(t => t.addEventListener('click', () => setLegalTab(t.dataset.tab)));
+  legalClose.addEventListener('click', cerrarLegalModal);
+  legalBackdrop.addEventListener('click', (e) => {
+    if (e.target === legalBackdrop) cerrarLegalModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && legalBackdrop.classList.contains('is-open')) cerrarLegalModal();
+  });
+</script>
+
+</body>
+</html>
