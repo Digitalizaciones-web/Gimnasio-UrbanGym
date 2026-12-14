@@ -62,8 +62,12 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 16px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  padding-bottom: 78px;
+  padding-bottom: 0;
   transition: background-color .25s ease, color .25s ease;
+}
+
+body.has-cookie-bar {
+  padding-bottom: 84px;
 }
 
 h1, h2, h3 {
@@ -1410,11 +1414,72 @@ a {
   }
 }
 
-@media (max-width: 640px) {
-  body {
-    padding-bottom: 112px;
+@media (max-width: 768px) {
+  body.has-cookie-bar {
+    padding-bottom: 124px;
   }
 
+  .table-scroll {
+    overflow-x: visible;
+  }
+
+  .rates-compare-table,
+  .rates-compare-table tbody,
+  .rates-compare-table tr,
+  .rates-compare-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .rates-compare-table thead {
+    display: none;
+  }
+
+  .rates-compare-table tr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .rates-compare-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .rates-compare-table td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rates-compare-table td:first-child {
+    padding-top: 0;
+    font-family: 'Oswald', sans-serif;
+    font-size: 21px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .rates-compare-table td:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .rates-compare-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+}
+
+@media (max-width: 640px) {
   .wrap {
     padding: 0 16px;
   }
