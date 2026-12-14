@@ -338,7 +338,7 @@
     </div>
   </section>
 
-  <!-- 6. TARIFAS Y MODALIDADES (EXTENSO, VISUAL Y SIN PASTILLAS REPETIDAS EN LAS 3 TARJETAS) -->
+  <!-- 6. TARIFAS Y MODALIDADES -->
   <section id="tarifas" class="sec">
     <div class="wrap">
       <div class="sec-head">
@@ -566,21 +566,21 @@
   <div class="wrap footer-row">
     <span>© 2026 Urban Gym Avilés · Calle Demetria Suárez, 12, 33401 Avilés · Web: digitalizacioneswebPD</span>
     <div class="legal-links">
-      <button type="button" id="btn-open-aviso" class="legal-chip">Aviso legal</button>
-      <button type="button" id="btn-open-privacidad" class="legal-chip">Política de privacidad y cookies</button>
+      <button type="button" data-open-legal="aviso" class="legal-chip">Aviso legal</button>
+      <button type="button" data-open-legal="privacidad" class="legal-chip">Política de privacidad y cookies</button>
     </div>
   </div>
 </footer>
 
-<!-- AVISO DE COOKIES VISIBLE AL ENTRAR -->
+<!-- AVISO DE COOKIES SIEMPRE ACCESIBLE AL ENTRAR -->
 <div id="cookie-banner" class="cookie-bar" role="region" aria-label="Aviso de cookies">
   <div class="wrap cookie-flex">
     <div class="cookie-copy">
       <strong>Aviso de cookies y almacenamiento local</strong>
       <p>
         Este sitio web utiliza almacenamiento local y cookies técnicas para recordar tus preferencias (como el tema claro u oscuro) y el correcto funcionamiento de la página. Puedes consultar el
-        <button type="button" id="cookie-link-aviso" class="text-link">aviso legal</button> y la
-        <button type="button" id="cookie-link-privacidad" class="text-link">política de privacidad y cookies</button>.
+        <button type="button" data-open-legal="aviso" class="text-link">aviso legal</button> y la
+        <button type="button" data-open-legal="privacidad" class="text-link">política de privacidad y cookies</button>.
       </p>
     </div>
     <div class="cookie-actions">
@@ -598,8 +598,8 @@
     </div>
 
     <div class="modal-tabs" role="tablist">
-      <button type="button" id="tab-btn-aviso" class="m-tab active" role="tab" aria-selected="true" data-tab="aviso">Aviso legal</button>
-      <button type="button" id="tab-btn-privacidad" class="m-tab" role="tab" aria-selected="false" data-tab="privacidad">Política de privacidad y cookies</button>
+      <button type="button" class="m-tab active" role="tab" aria-selected="true" data-legal-tab="aviso">Aviso legal</button>
+      <button type="button" class="m-tab" role="tab" aria-selected="false" data-legal-tab="privacidad">Política de privacidad y cookies</button>
     </div>
 
     <div id="panel-aviso" class="m-panel active" role="tabpanel">
@@ -643,14 +643,14 @@
       <div class="legal-block">
         <h3>2. Política de privacidad de Urban Gym Avilés</h3>
         <p>
-          Cuando contactas con <strong>Urban Gym</strong> a través de su teléfono fijo (<strong>984 393 317</strong>), WhatsApp (<strong>687 116 849</strong>), correo electrónico (<a href="mailto:urbangymscaviles@gmail.com">urbangymscaviles@gmail.com</strong>), redes sociales o presencialmente en <strong>Calle Demetria Suárez, 12, 33401 Avilés</strong>, los datos facilitados se tratan con la finalidad de atender consultas, gestionar información de socios o actividades y prestar el servicio deportivo solicitado.
+          Cuando contactas con <strong>Urban Gym</strong> a través de su teléfono fijo (<strong>984 393 317</strong>), WhatsApp (<strong>687 116 849</strong>), correo electrónico (<a href="mailto:urbangymscaviles@gmail.com">urbangymscaviles@gmail.com</a>), redes sociales o presencialmente en <strong>Calle Demetria Suárez, 12, 33401 Avilés</strong>, los datos facilitados se tratan con la finalidad de atender consultas, gestionar información de socios o actividades y prestar el servicio deportivo solicitado.
         </p>
       </div>
 
       <div class="legal-block">
         <h3>3. Cookies y almacenamiento local</h3>
         <p>
-          Esta web utiliza almacenamiento local del navegador (<code>localStorage</code>) y cookies técnicas básicas necesarias para guardar preferencias como el tema visual (claro/oscuro) y el estado del aviso de cookies. Al pulsar en enlaces externos (WhatsApp, Google Maps, Instagram o Facebook), se aplican las políticas de cookies y privacidad de dichas plataformas.
+          Esta web utiliza almacenamiento local del navegador y cookies técnicas básicas necesarias para guardar preferencias como el tema visual (claro/oscuro) y el estado del aviso de cookies. Al pulsar en enlaces externos (WhatsApp, Google Maps, Instagram o Facebook), se aplican las políticas de cookies y privacidad de dichas plataformas.
         </p>
       </div>
 
@@ -674,228 +674,244 @@
 </dialog>
 
 <script>
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('urbangym-theme');
-  if (savedTheme) root.setAttribute('data-theme', savedTheme);
-
-  themeBtn.addEventListener('click', () => {
-    const isDark = root.getAttribute('data-theme') === 'dark' ||
-      (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    const next = isDark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('urbangym-theme', next);
-  });
-
-  const menuBtn = document.getElementById('menu-toggle');
-  const navMenu = document.getElementById('nav-menu');
-
-  function closeMenu() {
-    navMenu.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
+(function () {
+  function getEl(id) {
+    return document.getElementById(id);
   }
 
-  menuBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = navMenu.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(open));
-  });
-
-  navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('click', (e) => {
-    if (!navMenu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
-  });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 920) closeMenu();
-  });
-
-  const zonesData = {
-    fuerza: {
-      badge: 'OSS FITNESS & ETENON',
-      title: 'Sala de musculación y fuerza',
-      desc: 'Maquinaria de marcas como OSS Fitness y Etenon con seguimiento y orientación de los entrenadores en sala.',
-      specs: [
-        'Jalones, press inclinado, glute drive para hip thrust y poleas',
-        'Máquinas de hombro, bancos, racks y mancuernas',
-        'Vestuarios, aseos y entrada accesible para sillas de ruedas'
-      ],
-      media: '',
-      alt: 'Sala de musculación OSS Fitness y Etenon'
-    },
-    funcional: {
-      badge: 'FUNCIONAL Y CARDIO',
-      title: 'Espacio funcional y área de cardio',
-      desc: 'Zonas de trabajo funcional y resistencia cardiovascular.',
-      specs: [
-        'Espacio funcional para trabajo global y movilidad',
-        'Área de cardio',
-        'Buena facilidad para aparcar en los alrededores'
-      ],
-      media: '',
-      alt: 'Espacio funcional y área de cardio'
-    },
-    tatami: {
-      badge: 'PLAZA FIJA',
-      title: 'Actividades dirigidas y artes marciales',
-      desc: 'Grupos reducidos con plaza fija asignada (sin reservas diarias en app), organizados según demanda y disponibilidad.',
-      specs: [
-        'Boxeo Fitness, Kárate, Brazilian Jiu-Jitsu (BJJ) y Krav Maga infantil',
-        'Spinning, GAP, Zumba y entrenamiento funcional',
-        'Pilates y estiramientos'
-      ],
-      media: '',
-      alt: 'Actividades dirigidas y artes marciales'
+  function setLegalTab(tabName) {
+    var target = tabName === 'privacidad' ? 'privacidad' : 'aviso';
+    var tabs = document.querySelectorAll('[data-legal-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var isAct = tabs[i].getAttribute('data-legal-tab') === target;
+      tabs[i].classList.toggle('active', isAct);
+      tabs[i].setAttribute('aria-selected', isAct ? 'true' : 'false');
     }
-  };
+    var pAviso = getEl('panel-aviso');
+    var pPriv = getEl('panel-privacidad');
+    if (pAviso) pAviso.classList.toggle('active', target === 'aviso');
+    if (pPriv) pPriv.classList.toggle('active', target === 'privacidad');
+  }
 
-  const zoneViewer = document.getElementById('zone-viewer');
-  const zoneTabs = Array.from(document.querySelectorAll('.zone-tab'));
+  function openLegalModal(tabName) {
+    setLegalTab(tabName);
+    var backdrop = getEl('legal-backdrop');
+    if (backdrop) {
+      backdrop.classList.add('is-open');
+      backdrop.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  }
 
-  function bindMediaSlots(scope = document) {
-    scope.querySelectorAll('figure.media-slot').forEach(slot => {
-      const img = slot.querySelector('img');
-      if (!img) return;
-      const srcAttr = (img.getAttribute('src') || '').trim();
-      if (!srcAttr) {
-        img.style.display = 'none';
-        slot.classList.remove('has-image');
-        slot.removeAttribute('data-lb-src');
-        return;
+  function closeLegalModal() {
+    var backdrop = getEl('legal-backdrop');
+    if (backdrop) {
+      backdrop.classList.remove('is-open');
+      backdrop.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+  }
+
+  function acceptCookies() {
+    try {
+      localStorage.setItem('urbangym-cookies-accepted', '1');
+    } catch (err) {}
+    var bar = getEl('cookie-banner');
+    if (bar) {
+      bar.hidden = true;
+      bar.style.display = 'none';
+    }
+  }
+
+  // Delegación global de clics para garantizar que funcionen siempre
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+
+    var cookieBtn = target.closest('#cookie-accept');
+    if (cookieBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      acceptCookies();
+      return;
+    }
+
+    var openLegalBtn = target.closest('[data-open-legal]');
+    if (openLegalBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openLegalModal(openLegalBtn.getAttribute('data-open-legal'));
+      return;
+    }
+
+    var switchTabBtn = target.closest('[data-legal-tab]');
+    if (switchTabBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      setLegalTab(switchTabBtn.getAttribute('data-legal-tab'));
+      return;
+    }
+
+    var closeBtn = target.closest('#legal-close');
+    if (closeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeLegalModal();
+      return;
+    }
+
+    var backdrop = getEl('legal-backdrop');
+    if (backdrop && target === backdrop) {
+      closeLegalModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var backdrop = getEl('legal-backdrop');
+      if (backdrop && (backdrop.classList.contains('is-open') || backdrop.style.display === 'flex')) {
+        closeLegalModal();
       }
-      slot.classList.add('has-image');
-      img.style.display = 'block';
-      img.addEventListener('error', () => {
-        img.style.display = 'none';
-        slot.classList.remove('has-image');
-      }, { once: true });
-      img.addEventListener('load', () => {
-        img.style.display = 'block';
+    }
+  });
+
+  // Tema claro / oscuro
+  try {
+    var savedTheme = localStorage.getItem('urbangym-theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    var themeBtn = getEl('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+          (!document.documentElement.hasAttribute('data-theme') &&
+           window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('urbangym-theme', next); } catch (err) {}
+      });
+    }
+  } catch (err) {}
+
+  // Menú móvil
+  try {
+    var menuBtn = getEl('menu-toggle');
+    var navMenu = getEl('nav-menu');
+    if (menuBtn && navMenu) {
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = navMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      navMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          navMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  } catch (err) {}
+
+  // Pestañas de zonas e imágenes
+  try {
+    var zonesData = {
+      fuerza: {
+        badge: 'OSS FITNESS & ETENON',
+        title: 'Sala de musculación y fuerza',
+        desc: 'Maquinaria de marcas como OSS Fitness y Etenon con seguimiento y orientación de los entrenadores en sala.',
+        specs: [
+          'Jalones, press inclinado, glute drive para hip thrust y poleas',
+          'Máquinas de hombro, bancos, racks y mancuernas',
+          'Vestuarios, aseos y entrada accesible para sillas de ruedas'
+        ],
+        media: '',
+        alt: 'Sala de musculación OSS Fitness y Etenon'
+      },
+      funcional: {
+        badge: 'FUNCIONAL Y CARDIO',
+        title: 'Espacio funcional y área de cardio',
+        desc: 'Zonas de trabajo funcional y resistencia cardiovascular.',
+        specs: [
+          'Espacio funcional para trabajo global y movilidad',
+          'Área de cardio',
+          'Buena facilidad para aparcar en los alrededores'
+        ],
+        media: '',
+        alt: 'Espacio funcional y área de cardio'
+      },
+      tatami: {
+        badge: 'PLAZA FIJA',
+        title: 'Actividades dirigidas y artes marciales',
+        desc: 'Grupos reducidos con plaza fija asignada (sin reservas diarias en app), organizados según demanda y disponibilidad.',
+        specs: [
+          'Boxeo Fitness, Kárate, Brazilian Jiu-Jitsu (BJJ) y Krav Maga infantil',
+          'Spinning, GAP, Zumba y entrenamiento funcional',
+          'Pilates y estiramientos'
+        ],
+        media: '',
+        alt: 'Actividades dirigidas y artes marciales'
+      }
+    };
+
+    var zoneViewer = getEl('zone-viewer');
+    var zoneTabs = document.querySelectorAll('.zone-tab');
+
+    function bindMediaSlots(scope) {
+      var container = scope || document;
+      container.querySelectorAll('figure.media-slot').forEach(function (slot) {
+        var img = slot.querySelector('img');
+        if (!img) return;
+        var srcAttr = (img.getAttribute('src') || '').trim();
+        if (!srcAttr) {
+          img.style.display = 'none';
+          slot.classList.remove('has-image');
+          return;
+        }
         slot.classList.add('has-image');
-      }, { once: true });
+        img.style.display = 'block';
+        img.addEventListener('error', function () {
+          img.style.display = 'none';
+          slot.classList.remove('has-image');
+        }, { once: true });
+        img.addEventListener('load', function () {
+          img.style.display = 'block';
+          slot.classList.add('has-image');
+        }, { once: true });
+      });
+    }
+
+    function renderZone(key) {
+      var z = zonesData[key] || zonesData.fuerza;
+      zoneTabs.forEach(function (t) {
+        t.classList.toggle('active', t.getAttribute('data-zone') === key);
+      });
+      if (zoneViewer) {
+        zoneViewer.innerHTML =
+          '<div class="zone-box">' +
+            '<div class="zone-info">' +
+              '<span class="zone-badge">' + z.badge + '</span>' +
+              '<h3>' + z.title + '</h3>' +
+              '<p>' + z.desc + '</p>' +
+              '<ul class="zone-specs">' +
+                z.specs.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
+            '<figure class="media-slot zone-media" aria-label="' + z.alt + '">' +
+              '<img src="' + z.media + '" alt="' + z.alt + '">' +
+            '</figure>' +
+          '</div>';
+        bindMediaSlots(zoneViewer);
+      }
+    }
+
+    zoneTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        renderZone(tab.getAttribute('data-zone'));
+      });
     });
-  }
-
-  function renderZone(key) {
-    const z = zonesData[key] || zonesData.fuerza;
-    zoneTabs.forEach(t => t.classList.toggle('active', t.dataset.zone === key));
-    const lbAttr = z.media ? `data-lb-src="${z.media}"` : '';
-    zoneViewer.innerHTML = `
-      <div class="zone-box">
-        <div class="zone-info">
-          <span class="zone-badge">${z.badge}</span>
-          <h3>${z.title}</h3>
-          <p>${z.desc}</p>
-          <ul class="zone-specs">
-            ${z.specs.map(s => `<li>${s}</li>`).join('')}
-          </ul>
-        </div>
-        <figure class="media-slot zone-media" ${lbAttr} aria-label="${z.alt}">
-          <img src="${z.media}" alt="${z.alt}">
-        </figure>
-      </div>
-    `;
-    bindMediaSlots(zoneViewer);
-    refreshLightboxTiles();
-  }
-
-  zoneTabs.forEach(tab => tab.addEventListener('click', () => renderZone(tab.dataset.zone)));
-  renderZone('fuerza');
-
-  bindMediaSlots(document);
-
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lb-img');
-  let lbTiles = [];
-  let lbIndex = 0;
-
-  function openLightbox(idx) {
-    if (!lbTiles.length) return;
-    lbIndex = (idx + lbTiles.length) % lbTiles.length;
-    const img = lbTiles[lbIndex].querySelector('img');
-    if (!img || img.style.display === 'none' || !img.getAttribute('src')) return;
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    if (!lightbox.open) lightbox.showModal();
-  }
-
-  function refreshLightboxTiles() {
-    lbTiles = Array.from(document.querySelectorAll('figure.media-slot.has-image img'))
-      .map(i => i.closest('figure'))
-      .filter(Boolean);
-    lbTiles.forEach((tile, idx) => {
-      tile.dataset.lbIndex = String(idx);
-      tile.style.cursor = 'pointer';
-      tile.onclick = () => openLightbox(idx);
-    });
-  }
-
-  refreshLightboxTiles();
-
-  document.querySelector('.lb-close').addEventListener('click', () => lightbox.close());
-  document.querySelector('.lb-prev').addEventListener('click', () => openLightbox(lbIndex - 1));
-  document.querySelector('.lb-next').addEventListener('click', () => openLightbox(lbIndex + 1));
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
-
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.open) return;
-    if (e.key === 'Escape') lightbox.close();
-    if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
-    if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
-  });
-
-  /* COOKIES Y MODAL LEGAL */
-  const cookieBar = document.getElementById('cookie-banner');
-  const cookieAccept = document.getElementById('cookie-accept');
-  const legalBackdrop = document.getElementById('legal-backdrop');
-  const legalClose = document.getElementById('legal-close');
-  const mTabs = Array.from(document.querySelectorAll('.m-tab'));
-  const panelAviso = document.getElementById('panel-aviso');
-  const panelPrivacidad = document.getElementById('panel-privacidad');
-
-  if (!localStorage.getItem('urbangym-cookies-accepted')) {
-    cookieBar.hidden = false;
-  }
-
-  cookieAccept.addEventListener('click', () => {
-    localStorage.setItem('urbangym-cookies-accepted', '1');
-    cookieBar.hidden = true;
-  });
-
-  function setLegalTab(name) {
-    const tabName = name === 'privacidad' ? 'privacidad' : 'aviso';
-    mTabs.forEach(t => {
-      const isAct = t.dataset.tab === tabName;
-      t.classList.toggle('active', isAct);
-      t.setAttribute('aria-selected', String(isAct));
-    });
-    panelAviso.classList.toggle('active', tabName === 'aviso');
-    panelPrivacidad.classList.toggle('active', tabName === 'privacidad');
-  }
-
-  function abrirLegalModal(tabName) {
-    setLegalTab(tabName || 'aviso');
-    legalBackdrop.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function cerrarLegalModal() {
-    legalBackdrop.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('btn-open-aviso').addEventListener('click', () => abrirLegalModal('aviso'));
-  document.getElementById('btn-open-privacidad').addEventListener('click', () => abrirLegalModal('privacidad'));
-  document.getElementById('cookie-link-aviso').addEventListener('click', () => abrirLegalModal('aviso'));
-  document.getElementById('cookie-link-privacidad').addEventListener('click', () => abrirLegalModal('privacidad'));
-
-  mTabs.forEach(t => t.addEventListener('click', () => setLegalTab(t.dataset.tab)));
-  legalClose.addEventListener('click', cerrarLegalModal);
-  legalBackdrop.addEventListener('click', (e) => {
-    if (e.target === legalBackdrop) cerrarLegalModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && legalBackdrop.classList.contains('is-open')) cerrarLegalModal();
-  });
+    renderZone('fuerza');
+    bindMediaSlots(document);
+  } catch (err) {}
+})();
 </script>
 
 </body>
