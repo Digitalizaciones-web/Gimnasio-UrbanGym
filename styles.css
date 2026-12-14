@@ -307,96 +307,90 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  background-color: #08090B;
+  background-color: #090A0D;
   color: #FFFFFF;
   border-bottom: 1px solid var(--line);
 }
 
-.hero-bg-gif {
+.hero-gif-bg {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
   z-index: 0;
-  background-image: url('img/inicio.gif');
-  background-size: cover;
-  background-position: center 44%;
-  background-repeat: no-repeat;
-  transform: scale(1.08);
-  transform-origin: center 40%;
-  filter: contrast(1.08) saturate(1.10) brightness(1.02);
+  filter: contrast(1.06) saturate(1.08);
+  pointer-events: none;
 }
 
-/* Oscurece bordes y zonas de texto sin tapar el centro donde está el logo */
 .hero-vignette {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 50% 48%, rgba(8, 9, 11, 0.04) 0%, rgba(8, 9, 11, 0.42) 55%, rgba(8, 9, 11, 0.86) 100%),
-    linear-gradient(180deg, rgba(8, 9, 11, 0.72) 0%, rgba(8, 9, 11, 0.10) 24%, rgba(8, 9, 11, 0.12) 72%, rgba(8, 9, 11, 0.84) 100%);
+    linear-gradient(90deg, rgba(8, 9, 12, 0.86) 0%, rgba(8, 9, 12, 0.44) 40%, rgba(8, 9, 12, 0.12) 72%, rgba(8, 9, 12, 0.56) 100%),
+    linear-gradient(180deg, rgba(8, 9, 12, 0.52) 0%, rgba(8, 9, 12, 0.06) 35%, rgba(8, 9, 12, 0.78) 100%);
   pointer-events: none;
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
-  min-height: 580px;
+  min-height: 76vh;
+  max-height: 820px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  padding-top: 38px;
-  padding-bottom: 42px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 56px;
 }
 
-.hero-top-block {
-  max-width: 560px;
+.hero-copy {
+  max-width: 540px;
 }
 
 .tag-pill {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 4px;
-  background: rgba(249, 115, 22, 0.25);
+  background: rgba(249, 115, 22, 0.28);
   border-left: 3px solid var(--accent);
   color: #FFFFFF;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .08em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.hero-top-block h1 {
-  font-size: clamp(42px, 5.6vw, 72px);
+.hero-copy h1 {
+  font-size: clamp(46px, 6vw, 78px);
   color: #FFFFFF;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.78);
+  margin-bottom: 16px;
 }
 
-.hero-top-block h1 span {
+.hero-copy h1 span {
   color: var(--accent);
 }
 
-.hero-bottom-block {
-  max-width: 680px;
-  background: rgba(10, 11, 14, 0.62);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  padding: 18px 22px;
-}
-
 .hero-lead {
-  margin: 0 0 16px;
+  margin: 0 0 24px;
   color: #F4F4F5;
-  font-size: 15.5px;
+  font-size: 17px;
+  line-height: 1.55;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
 .hero-trust {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 18px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: rgba(10, 11, 14, 0.68);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .trust-item strong {
@@ -413,8 +407,8 @@ a {
 
 .trust-sep {
   width: 1px;
-  height: 26px;
-  background: rgba(255, 255, 255, 0.2);
+  height: 28px;
+  background: rgba(255, 255, 255, 0.22);
 }
 
 /* CINTA ANIMADA */
@@ -1302,32 +1296,38 @@ a {
     border-bottom: none;
   }
 
-  /* Encuadre en móvil: muestra toda la parte superior y central sin cortar la cabeza ni tapar el logo */
-  .hero-bg-gif {
-    background-size: contain;
-    background-position: center 46%;
-    transform: none;
-    background-color: #08090B;
+  /* En móvil: el GIF de fondo se ve entero arriba/centro sin cortar cabeza ni tapar el logo */
+  .hero-gif-bg {
+    object-fit: cover;
+    object-position: center 20%;
   }
 
   .hero-vignette {
     background:
-      linear-gradient(180deg, rgba(8, 9, 11, 0.86) 0%, rgba(8, 9, 11, 0.18) 28%, rgba(8, 9, 11, 0.12) 68%, rgba(8, 9, 11, 0.90) 100%);
+      linear-gradient(180deg, rgba(8, 9, 12, 0.72) 0%, rgba(8, 9, 12, 0.08) 38%, rgba(8, 9, 12, 0.12) 60%, rgba(8, 9, 12, 0.88) 100%);
   }
 
   .hero-inner {
-    min-height: 470px;
-    padding-top: 24px;
-    padding-bottom: 26px;
-    gap: 230px;
+    min-height: 580px;
+    max-height: none;
+    align-items: flex-end;
+    padding-top: 32px;
+    padding-bottom: 32px;
   }
 
-  .hero-top-block h1 {
-    font-size: clamp(34px, 8.5vw, 48px);
+  .hero-copy h1 {
+    font-size: clamp(36px, 9vw, 52px);
   }
 
-  .hero-bottom-block {
-    padding: 14px 16px;
+  .hero-lead {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .hero-trust {
+    display: flex;
+    gap: 12px;
+    padding: 12px 14px;
   }
 
   .about-split,
@@ -1354,8 +1354,7 @@ a {
   }
 
   .hero-inner {
-    min-height: 430px;
-    gap: 205px;
+    min-height: 540px;
   }
 
   .sec {
