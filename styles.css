@@ -62,7 +62,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 16px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  padding-bottom: 72px;
+  padding-bottom: 78px;
   transition: background-color .25s ease, color .25s ease;
 }
 
@@ -254,8 +254,8 @@ a {
 }
 
 .btn-sm {
-  padding: 10px 20px;
-  font-size: 13.5px;
+  padding: 10px 22px;
+  font-size: 14px;
 }
 
 /* HUECOS LIMPIOS PARA FOTOS (SOLO "FOTO") */
@@ -1092,6 +1092,7 @@ a {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  pointer-events: auto;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
 
@@ -1109,6 +1110,7 @@ a {
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .cookie-bar {
@@ -1116,11 +1118,12 @@ a {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 900;
+  z-index: 9000;
   background: var(--card);
   border-top: 2px solid var(--accent);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
   padding: 15px 0;
+  pointer-events: auto;
 }
 
 .cookie-flex {
@@ -1153,13 +1156,14 @@ a {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 99999;
+  z-index: 999999;
   background: rgba(8, 9, 12, 0.84);
   backdrop-filter: blur(5px);
   padding: 20px;
   align-items: center;
   justify-content: center;
   overflow-y: auto;
+  pointer-events: auto;
 }
 
 .legal-backdrop.is-open {
@@ -1408,7 +1412,7 @@ a {
 
 @media (max-width: 640px) {
   body {
-    padding-bottom: 108px;
+    padding-bottom: 112px;
   }
 
   .wrap {
