@@ -422,21 +422,21 @@
               <tbody>
                 <tr>
                   <td><strong>Solo Sala</strong></td>
-                  <td>Musculación, maquinaria y cardio</td>
-                  <td>Acceso libre en horario de apertura</td>
-                  <td>Entrenamiento de fuerza y progreso técnico en sala</td>
+                  <td data-label="Enfoque principal">Musculación, maquinaria y cardio</td>
+                  <td data-label="Sistema de plazas">Acceso libre en horario de apertura</td>
+                  <td data-label="Ideal para">Entrenamiento de fuerza y progreso técnico en sala</td>
                 </tr>
                 <tr>
                   <td><strong>Combinado</strong></td>
-                  <td>Sala de musculación + actividades</td>
-                  <td>Acceso a sala + plaza fija en clase</td>
-                  <td>Sumar fuerza en sala y dinamismo de grupo</td>
+                  <td data-label="Enfoque principal">Sala de musculación + actividades</td>
+                  <td data-label="Sistema de plazas">Acceso a sala + plaza fija en clase</td>
+                  <td data-label="Ideal para">Sumar fuerza en sala y dinamismo de grupo</td>
                 </tr>
                 <tr>
                   <td><strong>Solo Actividades</strong></td>
-                  <td>Clases dirigidas y artes marciales</td>
-                  <td>Plaza fija según frecuencia semanal</td>
-                  <td>Quienes prefieren sesiones guiadas en grupo reducido</td>
+                  <td data-label="Enfoque principal">Clases dirigidas y artes marciales</td>
+                  <td data-label="Sistema de plazas">Plaza fija según frecuencia semanal</td>
+                  <td data-label="Ideal para">Quienes prefieren sesiones guiadas en grupo reducido</td>
                 </tr>
               </tbody>
             </table>
@@ -572,7 +572,7 @@
   </div>
 </footer>
 
-<!-- AVISO DE COOKIES SIEMPRE ACCESIBLE AL ENTRAR -->
+<!-- AVISO DE COOKIES VISIBLE AL ENTRAR -->
 <div id="cookie-banner" class="cookie-bar" role="region" aria-label="Aviso de cookies">
   <div class="wrap cookie-flex">
     <div class="cookie-copy">
@@ -679,6 +679,21 @@
     return document.getElementById(id);
   }
 
+  var cookieBar = getEl('cookie-banner');
+  var cookiesAccepted = false;
+  try {
+    cookiesAccepted = localStorage.getItem('urbangym-cookies-accepted') === '1';
+  } catch (err) {}
+
+  if (cookieBar && !cookiesAccepted) {
+    cookieBar.hidden = false;
+    document.body.classList.add('has-cookie-bar');
+  } else if (cookieBar) {
+    cookieBar.hidden = true;
+    cookieBar.style.display = 'none';
+    document.body.classList.remove('has-cookie-bar');
+  }
+
   function setLegalTab(tabName) {
     var target = tabName === 'privacidad' ? 'privacidad' : 'aviso';
     var tabs = document.querySelectorAll('[data-legal-tab]');
@@ -721,9 +736,9 @@
       bar.hidden = true;
       bar.style.display = 'none';
     }
+    document.body.classList.remove('has-cookie-bar');
   }
 
-  // Delegación global de clics para garantizar que funcionen siempre
   document.addEventListener('click', function (e) {
     var target = e.target;
     if (!target || !target.closest) return;
@@ -775,7 +790,6 @@
     }
   });
 
-  // Tema claro / oscuro
   try {
     var savedTheme = localStorage.getItem('urbangym-theme');
     if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -792,7 +806,6 @@
     }
   } catch (err) {}
 
-  // Menú móvil
   try {
     var menuBtn = getEl('menu-toggle');
     var navMenu = getEl('nav-menu');
@@ -811,7 +824,6 @@
     }
   } catch (err) {}
 
-  // Pestañas de zonas e imágenes
   try {
     var zonesData = {
       fuerza: {
