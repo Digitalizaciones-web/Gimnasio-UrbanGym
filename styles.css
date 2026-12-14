@@ -10,7 +10,7 @@
   --line: #D6D6D1;
   --slot-a: #E2E2DD;
   --slot-b: #EBEBE7;
-  --shadow: 0 10px 28px rgba(20, 20, 19, 0.06);
+  --shadow: 0 12px 30px rgba(20, 20, 19, 0.06);
   color-scheme: light;
 }
 
@@ -27,7 +27,7 @@
     --line: #2A2E35;
     --slot-a: #1A1D22;
     --slot-b: #22262D;
-    --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.44);
     color-scheme: dark;
   }
 }
@@ -44,7 +44,7 @@
   --line: #2A2E35;
   --slot-a: #1A1D22;
   --slot-b: #22262D;
-  --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.44);
   color-scheme: dark;
 }
 
@@ -257,7 +257,7 @@ a {
   font-size: 13px;
 }
 
-/* HUECOS LIMPIOS PARA FOTOS Y GIFS */
+/* HUECOS LIMPIOS PARA FOTOS (SOLO "FOTO") */
 .media-slot {
   position: relative;
   margin: 0;
@@ -272,8 +272,8 @@ a {
 }
 
 .media-slot::after {
-  content: "FOTO / GIF";
-  padding: 5px 11px;
+  content: "FOTO";
+  padding: 5px 12px;
   border-radius: 4px;
   border: 1px solid var(--line);
   background: var(--card);
@@ -299,7 +299,7 @@ a {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   z-index: 2;
 }
 
@@ -477,12 +477,12 @@ a {
   font-size: 15.5px;
 }
 
-/* QUIÉNES SOMOS */
+/* QUIÉNES SOMOS (SIN ESPACIOS VACÍOS) */
 .about-split {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 24px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .about-copy-box {
@@ -505,8 +505,23 @@ a {
   font-size: 15.5px;
 }
 
-.about-copy-box p:last-child {
-  margin-bottom: 0;
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.about-pills span {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .about-facts {
@@ -867,7 +882,7 @@ a {
 
 .price-badge-line {
   font-family: 'Oswald', sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
   padding: 8px 12px;
@@ -1296,7 +1311,6 @@ a {
     border-bottom: none;
   }
 
-  /* En móvil: el GIF de fondo se ve entero arriba/centro sin cortar cabeza ni tapar el logo */
   .hero-gif-bg {
     object-fit: cover;
     object-position: center 20%;
